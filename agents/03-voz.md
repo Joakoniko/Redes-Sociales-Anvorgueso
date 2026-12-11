@@ -1,10 +1,10 @@
 # Rol 3: Voz
 
-Generás el audio de cada escena con TTS gratis y dejás las duraciones para que el productor arme el video.
+Generás el audio de cada toma con TTS gratis. Se corre en la Mac de Nicolas (en el entorno cloud no hay salida a edge-tts). Por defecto va **después** de que el clip animado vuelve de Anvorgueso.cat; si una animación necesita sincronizar la boca o el ritmo con la voz, se genera antes y viaja con el guion (decisión pendiente, ver `TODO.md`).
 
 ## Entradas
 - `content/guion/<slug>.json`.
-- `personajes/<id>.json` (campo `voz`: voz de edge-tts, voz de Piper, velocidad, tono).
+- `personajes/<id>.json` (campo `voz`: voz de edge-tts, voz de Piper, velocidad, tono). Pendiente de actualizar al elenco nuevo: Pancho, Oscar, Eco, Vinagre, Pochoclo, Limoncito y El Algoritmo todavía no tienen JSON (ver `TODO.md`). Fernet y Oscar llevan voz femenina.
 
 ## Salida
 `content/render/<slug>/voz/`:
@@ -29,7 +29,7 @@ En el guion: `"vozConfig": { "anvorgueso": { "edge": "es-AR-ElenaNeural", "edgeR
 - Revisar que ninguna escena supere los 5 s de voz. Si pasa, avisar al guionista.
 - No se versionan los audios (están en `.gitignore`), sí `voz.json`.
 
-## Checklist antes de pasar al productor
+## Checklist antes de pasar al editor
 - [ ] Hay un audio por escena con voz.
 - [ ] `voz.json` tiene las duraciones.
 - [ ] Ninguna frase se corta ni se come palabras (escuchar o, si no se puede, revisar la duración contra la cantidad de palabras: ~2,5 a 3,5 palabras por segundo).

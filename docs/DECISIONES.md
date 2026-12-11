@@ -30,7 +30,7 @@ Formato: `## AAAA-MM-DD — Título` seguido de **Decisión**, **Por qué**, **A
 ## 2026-10-27 — Modelo provisorio del personaje
 **Decisión:** hasta que Nicolas elija el modelo definitivo, el CLI usa `09-mascota-parada` como cuerpo principal y `01-mochi` para primeros planos de reacción. Los 16 modelos y los 3 amigos están copiados en `assets/personajes/` desde la rama de propuestas del repo de arte.
 **Por qué:** "mascota parada" es el único que puede bailar y señalar texto, y la página de propuestas lo recomienda como principal; "mochi" es el más fácil de animar con rebote.
-**Estado:** provisoria del agente. **Pendiente: Nicolas elige modelo y modo definitivos.**
+**Estado:** reemplazada el 2026-12-11 (ver "Elenco 3D definitivo"). El modelo provisorio quedó descartado.
 
 ## 2026-10-27 — Marca de agua
 **Decisión:** texto "@anvorgueso.cat" (dibujado con sharp en `anv render`, ver la entrada siguiente) en DejaVu Sans Bold, blanco con sombra, al 85 % de opacidad, arriba a la izquierda (x = 48 px, y = 150 px), fuera de la interfaz de TikTok e Instagram. Configurable en `src/config.js`.
@@ -72,7 +72,7 @@ Formato: `## AAAA-MM-DD — Título` seguido de **Decisión**, **Por qué**, **A
 **Estado:** provisoria del agente. Reemplaza "Qué se versiona de content/".
 
 ## 2026-10-30 — Anuncios del servicio de Nicolas con nombre y WhatsApp
-**Decisión:** Anvorgueso también hace anuncios del servicio de Nicolas (asistente automático de WhatsApp para negocios). En esos videos el cierre lleva el nombre y el número de WhatsApp de Nicolas en pantalla. No es una excepción general a la regla de datos personales de `BRAND.md`: vale solo para los anuncios que él pida. En un anuncio el mensaje de venta manda y el humor del gato va de condimento (una analogía gatuna, remate corto).
+**Decisión:** Anvorgueso también hace anuncios del servicio de Nicolas (asistente automático de WhatsApp para negocios). En esos videos el cierre lleva el nombre y el número de WhatsApp de Nicolas en pantalla. No es una excepción general a la regla de datos personales de `BRAND.md` (hoy `reglas.md`): vale solo para los anuncios que él pida. En un anuncio el mensaje de venta manda y el humor del gato va de condimento (una analogía gatuna, remate corto).
 **Por qué:** lo pidió Nicolas el 2026-10-29 con el guion del primer anuncio (`2026-10-30-asistente-whatsapp`).
 **Estado:** confirmada por Nicolas.
 
@@ -80,3 +80,29 @@ Formato: `## AAAA-MM-DD — Título` seguido de **Decisión**, **Por qué**, **A
 **Decisión:** mientras el render no admita elementos extra (dibujo de celular, globos de chat, gráficos), un "celular vibrando con notificaciones" se hace con fondo `noche`, animación `temblor` y texto en pantalla, y "mostrar el celular" se hace con el modelo `09-mascota-parada`, que lo sostiene en la mano.
 **Por qué:** el primer anuncio lo necesitaba y no se quiso agrandar el CLI por un video.
 **Estado:** provisoria del agente.
+
+## 2026-12-11 — Elenco 3D definitivo y rasgos fijos de Anvorgueso
+**Decisión:** el elenco ya no está en boceto: hay modelos 3D con rig y animaciones de Anvorgueso (cuadrúpedo v4, el definitivo, y bípedo "corredor" v5), Pancho (antes Choripán, salchicha en pan), Medialuna (hámster), Fernet (paloma, ella), Oscar (oveja, ella), Eco (bichofeo), Vinagre (zarigüeya), Pochoclo (zorro bailarín), Limoncito (caniche) y El Algoritmo (nube de un ojo). Rasgos fijos de Anvorgueso: mechones a los costados de la cabeza (cada uno del color de su lado), sin bigotes, ojo rosa sin pestañas, colores planos sin degradados. Las fichas viven en `personajes/<personaje>/FICHA.md` del repo Anvorgueso.cat y los modelos en la Mac (`Desktop/Claude/Anvorgueso`).
+**Por qué:** la producción visual maduró en el proyecto Anvorgueso.cat.
+**Alternativas:** el modelo provisorio 2D (`09-mascota-parada` / `01-mochi`) y los 16 cuerpos SVG propuestos en octubre quedan **descartados** como fuente de arte; se conservan en `assets/personajes/` solo para pruebas del CLI viejo.
+**Estado:** confirmada por Nicolas.
+
+## 2026-12-11 — Nuevo rol de este repo: proponer, no producir
+**Decisión:** este repo propone trends y guiones usando el elenco, el kit de fondos 9:16 en capas (living, cocina, dormitorio, vereda, plaza y sets lisos, más utilería; `fondos/` del repo Anvorgueso.cat, PR #24) y los clips que existen. Lo que Nicolas aprueba se produce en Anvorgueso.cat con el motor 2D-desde-3D del repo `Joakoniko/Animacion` (Blender + HyperFrames) y vuelve a `content/listo/<slug>/` para voz, edición y publicación. El render 2D con SVG (`anv render`) deja de ser la línea de producción y queda como herramienta de prueba. La línea "3D experimental por código" se cierra: el 3D real ya existe.
+**Por qué:** lo definió Nicolas al traer la actualización del proyecto Anvorgueso.cat.
+**Estado:** confirmada por Nicolas.
+
+## 2026-12-11 — Formato de la propuesta semanal
+**Decisión:** una propuesta por semana con 3 trends actuales de TikTok, Instagram Reels y Shorts en Argentina, en `content/propuestas/AAAA-MM-DD.md` (plantilla en `content/propuestas/PLANTILLA.md`). Cada trend lleva: el trend con link, la idea con nuestro elenco, un guion por tomas, los personajes, el fondo (uno de los seis del kit), las animaciones que hacen falta y el audio.
+**Por qué:** lo pidió Nicolas como rutina semanal; él elige qué se produce.
+**Estado:** confirmada por Nicolas.
+
+## 2026-12-11 — Documentos de rol: personalidad, elenco y reglas
+**Decisión:** `docs/BRAND.md` y `docs/PERSONAJES.md` se reparten en tres archivos que pidió Nicolas: `docs/personalidad.md` (quién es Anvorgueso y cómo habla), `docs/elenco.md` (personajes, rasgos fijos, rigs, fondos) y `docs/reglas.md` (lo que no se negocia, qué publicamos, permitido/prohibido, checklist). Nada se perdió: el contenido viejo se movió y se actualizó al elenco 3D.
+**Por qué:** Nicolas pidió esos tres archivos de rol; tener además BRAND y PERSONAJES duplicaba información.
+**Estado:** provisoria del agente (los nombres de archivo son los que pidió Nicolas; la fusión de BRAND/PERSONAJES es decisión del agente).
+
+## 2026-12-11 — Entrega del clip y orden de la voz (pendiente)
+**Decisión provisoria:** el clip animado vuelve de Anvorgueso.cat a `content/listo/<slug>/` como `<slug>-animacion.mp4`, 1080x1920, 30 fps, sin marca de agua; la marca de agua y la voz las agrega este repo. Si una animación necesita sincronizar con la voz, la voz se genera antes y viaja con el guion.
+**Por qué:** hace falta un formato acordado entre los dos proyectos para que `anv edit` sepa qué recibe.
+**Estado:** provisoria del agente. **Pendiente: acordarlo con el proyecto Anvorgueso.cat.**

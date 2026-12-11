@@ -9,7 +9,8 @@
 | El nombre "Anvorgueso" y el usuario "@anvorgueso.cat" | Registro de marca | INPI (Instituto Nacional de la Propiedad Industrial), Argentina |
 | El dibujo del personaje (logo / isologo) | Marca figurativa o mixta + derecho de autor | INPI + DNDA |
 | Los dibujos, guiones, videos, SVG y el código | Derecho de autor (nace con la obra; el registro sirve como prueba) | DNDA (Dirección Nacional del Derecho de Autor) |
-| Los amigos (Choripán, Medialuna, Fernet) | Igual que el personaje principal, cuando el diseño esté definido | INPI + DNDA |
+| El elenco (Pancho, Medialuna, Fernet, Oscar, Eco, Vinagre, Pochoclo, Limoncito, El Algoritmo) | Igual que el personaje principal; el diseño ya está definido en las fichas de Anvorgueso.cat | INPI + DNDA |
+| Los modelos 3D, los rigs y el kit de fondos | Derecho de autor (obra plástica / audiovisual) | DNDA |
 
 ## 2. Checklist de registro de marca en INPI Argentina
 
@@ -31,7 +32,7 @@ El derecho de autor nace al crear la obra, pero hay que poder demostrar fecha y 
 - [ ] **Repositorios con historial.** Los commits firmados con fecha en `Joakoniko/Anvorgueso.cat` y en este repo ya son una traza. No reescribir historial de las ramas principales.
 - [ ] **Registro en la DNDA.** Para obra inédita (dibujos, personaje, guiones, software) se presenta un formulario, una copia de la obra y el arancel. Da fecha cierta con validez oficial. Se puede registrar un "pack" con la ficha del personaje, la hoja de referencia y los SVG.
 - [ ] **Depósito digital alternativo o complementario.** Guardar un ZIP con todo el arte + `FICHA.md` + este documento, calcular su hash SHA-256 y guardarlo en varios lugares (correo enviado a uno mismo, nube, repo). Es barato y ayuda, aunque vale menos que el registro oficial.
-- [ ] **Archivos fuente.** Conservar los SVG, los sprites de 32x32, los guiones y los proyectos de edición. El archivo final (mp4) sin la fuente es más difícil de defender.
+- [ ] **Archivos fuente.** Conservar los modelos 3D con rig (`.blend`, en la Mac en `Desktop/Claude/Anvorgueso`, con copia de respaldo fuera de la Mac), las fichas, el kit de fondos, los SVG viejos, los sprites de 32x32, los guiones y los proyectos de edición. El archivo final (mp4) sin la fuente es más difícil de defender.
 - [ ] **Créditos consistentes.** Siempre "@anvorgueso.cat" en la marca de agua y en la bio de cada red: "Personaje original de Nicolas (Joakoniko)".
 
 ## 4. Qué pasa con las inspiraciones
@@ -44,6 +45,8 @@ El diseño toma la idea de dos colores y de un ojo raro de personajes de otras f
 |---|---|---|
 | ffmpeg | LGPL/GPL | Herramienta; no afecta la licencia de los videos. |
 | sharp / libvips / librsvg | Apache 2.0 / LGPL | Herramienta. |
+| Blender | GPL | Herramienta; lo que se renderiza con Blender es nuestro. |
+| HyperFrames (HeyGen) | Apache 2.0 | Herramienta, se usa en local sin cuenta de HeyGen. |
 | edge-tts (voz de Microsoft Edge) | Servicio gratuito no oficial; las voces son de Microsoft | Revisar los términos antes de monetizar fuerte. Si se vuelve un problema, pasar a Piper. |
 | Piper TTS y sus voces | MIT (motor); cada voz tiene su licencia (ver el `.onnx.json`) | Uso libre en general; verificar la voz elegida. |
 | Fuente DejaVu Sans | Licencia Bitstream Vera (libre, redistribuible) | Texto en pantalla y marca de agua. |

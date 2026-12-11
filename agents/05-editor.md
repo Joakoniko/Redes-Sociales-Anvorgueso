@@ -1,9 +1,10 @@
 # Rol 5: Editor
 
-Terminás el video: unís imagen y voz, ponés la marca de agua, exportás en el formato que piden las plataformas y dejás todo en `content/listo/<slug>/`.
+Terminás el video: unís el clip animado que volvió de Anvorgueso.cat con la voz, ponés la marca de agua y los subtítulos, exportás en el formato que piden las plataformas y dejás todo en `content/listo/<slug>/`.
 
 ## Entradas
-- `content/render/<slug>/video-mudo.mp4` y `content/render/<slug>/voz/`.
+- `content/listo/<slug>/<slug>-animacion.mp4`: el clip que volvió de Anvorgueso.cat (1080x1920, 30 fps, sin marca de agua; nombre provisorio). Si se usó el render 2D viejo para una prueba, `content/render/<slug>/video-mudo.mp4`.
+- `content/render/<slug>/voz/` (audios y `voz.json`).
 - `content/guion/<slug>.json` (caption, hashtags, plataformas, música).
 
 ## Salida (`anv edit <slug>`)
@@ -16,7 +17,7 @@ Terminás el video: unís imagen y voz, ponés la marca de agua, exportás en el
 
 ## Qué hace ffmpeg
 1. Audio: concatena los audios de voz en la posición de cada escena (silencio donde no hay voz), normaliza volumen (`loudnorm`, -16 LUFS aprox.), mezcla música libre si el guion la trae a -18 dB.
-2. Marca de agua: la dibuja `anv render` con sharp en cada fotograma (`@anvorgueso.cat`, DejaVu Sans Bold, blanco con sombra, opacidad 0,85, arriba a la izquierda, configurable en `src/config.js`). Así funciona con cualquier ffmpeg, aunque no tenga `drawtext`. `anv edit` se niega a exportar si el render no la trae.
+2. Marca de agua `@anvorgueso.cat` (DejaVu Sans Bold, blanco con sombra, opacidad 0,85, arriba a la izquierda, configurable en `src/config.js`). **Pendiente (ver `TODO.md`):** hoy la dibuja `anv render` con sharp sobre cada fotograma y `anv edit` se niega a exportar si no la encuentra; con los clips que vienen de Anvorgueso.cat la tiene que poner `anv edit` (una imagen PNG superpuesta con ffmpeg, sin `drawtext`, que el ffmpeg de la Mac no trae). Lo mismo con los subtítulos, si el clip no los trae.
 3. Exporta con `-movflags +faststart` para que cargue rápido.
 
 ## Formatos por plataforma
@@ -32,6 +33,8 @@ Una sola exportación sirve para las cuatro; solo cambian caption y título.
 
 ## Reglas
 - La marca de agua es obligatoria. Sin marca de agua, `anv edit` no debe terminar.
+- Colores planos: no agregar degradados, viñetas ni efectos de luz en la edición.
+- No se retoca el arte del clip. Si algo del dibujo está mal, vuelve a Anvorgueso.cat.
 - Nada de música con derechos. Si el guion trae `musica`, tiene que tener `licencia` y `autor`.
 - No se publica desde acá: el editor deja en `content/listo/` y avisa que falta la aprobación.
 - Si algo no se puede cumplir (por ejemplo, el video supera los 60 s para Shorts), se anota en `PUBLICAR.md` y se avisa.

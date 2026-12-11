@@ -1,5 +1,7 @@
 # personajes/
 
+Un JSON por personaje, para la voz TTS y la validación de guiones. **Pendiente de actualizar al elenco 3D** (ver `TODO.md`): falta renombrar `choripan` → `pancho`, sumar a Oscar, Eco, Vinagre, Pochoclo, Limoncito y El Algoritmo, y sacar el estado `boceto`. El diseño de cada personaje vive en su `FICHA.md` del repo Anvorgueso.cat, no acá.
+
 Un JSON por personaje. El CLI descubre los modelos (SVG) en la carpeta indicada en `carpeta`. Campos:
 
 | Campo | Qué es |
@@ -13,4 +15,4 @@ Un JSON por personaje. El CLI descubre los modelos (SVG) en la carpeta indicada 
 | `voz` | `edge` (voz de edge-tts), `edgeRate`, `edgePitch`, `piper` (`auto` o nombre de voz) y `piperLengthScale` (menor = más rápido). |
 | `tono` | Recordatorios para el guionista. |
 
-Más detalle en `docs/PERSONAJES.md`.
+Más detalle en `docs/elenco.md`.
